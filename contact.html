@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='5' width='16' height='23' rx='3' fill='%230E7C7B' transform='rotate(8 19 16)'/%3E%3Crect x='5' y='4' width='16' height='23' rx='3' fill='%23F2B134' transform='rotate(-8 13 15)'/%3E%3C/svg%3E">
+<title>Contact us | Drawstep Cards</title>
+<meta name="description" content="Contact Drawstep Cards about an order, a card's condition or selling your collection.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<aside aria-label="Shop notice">
+    <p class="notice">Free shipping on orders over $50. Every card is checked and graded by condition before it ships.</p>
+</aside>
+<header class="top">
+    <a class="logo" href="index.html" aria-label="Drawstep Cards, home"><span class="mark" aria-hidden="true"></span>Drawstep</a>
+    <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="account" id="account" aria-live="polite"></div>
+    <a class="cart-btn" href="cart.html">Cart <span id="cartCount">0</span></a>
+</header>
+<main class="page" id="main">
+    <h1>Contact us</h1>
+    <p class="lead">Questions about an order, the condition of a card or selling your collection? Send us a message and we will reply within one working day.</p>
+    <div class="contact-grid">
+        <section class="panel" aria-labelledby="cf-title">
+            <h2 id="cf-title">Send us a message</h2>
+            <form id="contactForm" novalidate>
+                <p class="msg" data-msg role="alert" hidden></p>
+                <div class="field">
+                    <label for="c-name">Your name</label>
+                    <input type="text" id="c-name" name="name" autocomplete="name" maxlength="60">
+                    <p class="err" data-for="name"></p>
+                </div>
+                <div class="field">
+                    <label for="c-email">Email address</label>
+                    <input id="c-email" name="email" type="email" autocomplete="email" maxlength="190">
+                    <p class="err" data-for="email"></p>
+                </div>
+                <div class="field">
+                    <label for="c-topic">What is your message about?</label>
+                    <select id="c-topic" name="topic">
+                        <option value="">Choose a topic</option>
+                        <option value="order">An order or delivery</option>
+                        <option value="product">A product or its condition</option>
+                        <option value="trade">Selling or trading cards</option>
+                        <option value="other">Something else</option>
+                    </select>
+                    <p class="err" data-for="topic"></p>
+                </div>
+                <div class="field">
+                    <label for="c-message">Message</label>
+                    <textarea id="c-message" name="message"></textarea>
+                    <p class="counter" id="messageCount" aria-live="off">0 / 1000</p>
+                    <p class="err" data-for="message"></p>
+                </div>
+                <button class="btn" type="submit">Send message</button>
+            </form>
+            <div class="done" id="contactDone" tabindex="-1" role="status" hidden>
+                <h2>Message sent</h2>
+                <p>Thank you, <span id="doneName"></span>. We will reply to the email address you gave within one working day.</p>
+                <button class="btn small plain" type="button" id="sendAnother">Send another message</button>
+            </div>
+        </section>
+        <aside class="panel store-card" aria-labelledby="visit-title">
+            <h2 id="visit-title">Visit the shop</h2>
+            <dl>
+                <dt>Address</dt>
+                <dd>
+                    Unit 4, 25 Card Lane
+                    <br>
+                    Hoan Kiem District, Hanoi, Vietnam
+                </dd>
+                <dt>Email</dt>
+                <dd>
+                    <a href="mailto:support@drawstep.example">support@drawstep.example</a>
+                </dd>
+                <dt>Phone</dt>
+                <dd>+84 24 0000 0000</dd>
+                <dt>Opening hours</dt>
+                <dd>
+                    <table class="hours">
+                        <caption class="sr">Opening hours</caption>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Monday to Friday</th>
+                                <td>9:00 to 18:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Saturday</th>
+                                <td>10:00 to 16:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sunday</th>
+                                <td>Closed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </dd>
+            </dl>
+        </aside>
+    </div>
+    <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <details>
+            <summary>How are single cards graded?</summary>
+            <p>Near Mint cards show no visible wear. Lightly Played cards have minor wear on the edges or surface. Moderately Played cards show clear wear but are fully playable. The price you see already reflects the condition you choose.</p>
+        </details>
+        <details>
+            <summary>How long does delivery take?</summary>
+            <p>We pack orders within one working day. Delivery inside Vietnam usually takes 2 to 4 working days and international orders take 7 to 14 working days. Orders over $50 ship free.</p>
+        </details>
+        <details>
+            <summary>Can I return a card or a box?</summary>
+            <p>Yes. If an item is not as described, contact us within 14 days of delivery and we will arrange a refund or an exchange. Booster packs and boxes must still be sealed.</p>
+        </details>
+        <details>
+            <summary>Do you buy or trade collections?</summary>
+            <p>Yes. Choose "Selling or trading cards" in the form above, tell us what you have, and we will reply with an offer.</p>
+        </details>
+    </section>
+</main>
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div>
+            <p class="footer-brand">Drawstep</p>
+            <p>Singles, booster packs and booster boxes for Yu-Gi-Oh!, Cardfight!! Vanguard, Shadowverse: Evolve and Weiss Schwarz.</p>
+        </div>
+        <div>
+            <h2>Shop</h2>
+            <ul>
+                <li>
+                    <a href="index.html#products">All products</a>
+                </li>
+                <li>
+                    <a href="index.html#games">Shop by game</a>
+                </li>
+                <li>
+                    <a href="cart.html">My cart</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Help</h2>
+            <ul>
+                <li>
+                    <a href="contact.html">Contact us</a>
+                </li>
+                <li>
+                    <a href="profile.html">My profile</a>
+                </li>
+                <li>
+                    <a href="login.html">Log in</a>
+                </li>
+                <li>
+                    <a href="register.html">Create an account</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Visit or write to us</h2>
+            <p>
+                Unit 4, 25 Card Lane
+                <br>
+                Hoan Kiem District, Hanoi, Vietnam
+            </p>
+            <p>
+                <a href="mailto:support@drawstep.example">support@drawstep.example</a>
+            </p>
+            <p>
+                Mon to Fri 9:00 to 18:00
+                <br>
+                Sat 10:00 to 16:00
+            </p>
+        </div>
+    </div>
+    <p class="footer-note">&copy; 2026 Drawstep Cards. A student project and a fictional shop. Card names, prices and contact details are sample data.</p>
+</footer>
+<script src="js/validate.js"></script>
+<script src="js/form.js"></script>
+<script src="js/account.js"></script>
+<script src="js/site.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='5' width='16' height='23' rx='3' fill='%230E7C7B' transform='rotate(8 19 16)'/%3E%3Crect x='5' y='4' width='16' height='23' rx='3' fill='%23F2B134' transform='rotate(-8 13 15)'/%3E%3C/svg%3E">
+<title>Admin panel | Drawstep Cards</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+<header class="auth-top bar-top">
+    <a class="logo" href="index.html" aria-label="Drawstep Cards, shop"><span class="mark" aria-hidden="true"></span>Drawstep</a>
+    <span class="role-badge" id="roleBadge"></span>
+    <nav class="top-links" aria-label="Admin">
+        <a href="index.html">View shop</a>
+        <button type="button" id="logout">Log out</button>
+    </nav>
+</header>
+
+<main class="admin" id="adminMain">
+    <h1>Admin panel</h1>
+    <p class="msg" id="toast" role="status" hidden></p>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" data-tab="products" aria-selected="true">Products</button>
+        <button type="button" role="tab" data-tab="staff" aria-selected="false" class="admin-only" hidden>Staff and accounts</button>
+        <button type="button" role="tab" data-tab="messages" aria-selected="false">Messages</button>
+        <button type="button" role="tab" data-tab="log" aria-selected="false" class="admin-only" hidden>Activity log</button>
+        <button type="button" role="tab" data-tab="account" aria-selected="false">My account</button>
+    </div>
+
+    <section id="tab-products" role="tabpanel">
+        <div class="stats" id="stats"></div>
+        <div class="toolbar">
+            <label class="sr" for="fq">Search products</label>
+            <input id="fq" type="search" placeholder="Search by name or set">
+            <label class="sr" for="fg">Game</label>
+            <select id="fg"></select>
+            <label class="sr" for="ft">Product type</label>
+            <select id="ft"></select>
+            <button class="btn small plain" type="button" id="bulkArt">Assign art from folder</button>
+            <button class="btn small" type="button" id="addProduct">Add product</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <caption class="sr">Products</caption>
+                <thead>
+                    <tr>
+                        <th>Art</th>
+                        <th>Product</th>
+                        <th>Game and type</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-staff" role="tabpanel" hidden>
+        <h2>Add an employee</h2>
+        <form class="inline-form" id="staffForm" novalidate>
+            <p class="msg" data-msg role="alert" hidden></p>
+            <div class="field">
+                <label for="s-username">Username</label>
+                <input type="text" id="s-username" name="username" autocomplete="off">
+                <p class="err" data-for="username"></p>
+            </div>
+            <div class="field">
+                <label for="s-email">Email</label>
+                <input id="s-email" name="email" type="email" autocomplete="off">
+                <p class="err" data-for="email"></p>
+            </div>
+            <div class="field">
+                <label for="s-password">Temporary password</label>
+                <input id="s-password" name="password" type="password" autocomplete="new-password">
+                <p class="err" data-for="password"></p>
+            </div>
+            <div class="field">
+                <label for="s-role">Role</label>
+                <select id="s-role" name="role">
+                    <option value="employee">Employee</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <p class="err" data-for="role"></p>
+            </div>
+            <button class="btn small" type="submit">Create account</button>
+        </form>
+        <div class="toolbar">
+            <h2>All accounts</h2>
+            <label class="sr" for="uf">Show</label>
+            <select id="uf">
+                <option value="all">Everyone</option>
+                <option value="admin">Admins</option>
+                <option value="employee">Employees</option>
+                <option value="customer">Customers</option>
+            </select>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <caption class="sr">Accounts</caption>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="uBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-messages" role="tabpanel" hidden>
+        <h2>Messages from the Contact page</h2>
+        <div class="table-wrap">
+            <table>
+                <caption class="sr">Customer messages</caption>
+                <thead>
+                    <tr>
+                        <th>Received</th>
+                        <th>From</th>
+                        <th>Topic</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="mBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-log" role="tabpanel" hidden>
+        <h2>Recent staff activity</h2>
+        <div class="table-wrap">
+            <table>
+                <caption class="sr">Activity log</caption>
+                <thead>
+                    <tr>
+                        <th>When</th>
+                        <th>Who</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="lBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-account" role="tabpanel" hidden>
+        <h2>Change my password</h2>
+        <form class="card-form" id="pwForm" novalidate>
+            <p class="msg" data-msg role="alert" hidden></p>
+            <div class="field">
+                <label for="a-current">Current password</label>
+                <input id="a-current" name="current" type="password" autocomplete="current-password">
+                <p class="err" data-for="current"></p>
+            </div>
+            <div class="field">
+                <label for="a-new">New password</label>
+                <input id="a-new" name="password" type="password" autocomplete="new-password">
+                <p class="hint">At least 8 characters.</p>
+                <p class="err" data-for="password"></p>
+            </div>
+            <div class="field">
+                <label for="a-confirm">Confirm new password</label>
+                <input id="a-confirm" name="confirm" type="password" autocomplete="new-password">
+                <p class="err" data-for="confirm"></p>
+            </div>
+            <button class="btn small" type="submit">Change password</button>
+        </form>
+    </section>
+</main>
+
+<dialog id="pDialog" aria-labelledby="pTitle">
+    <form id="pForm" novalidate>
+        <h2 id="pTitle">Add product</h2>
+        <p class="msg" data-msg role="alert" hidden></p>
+        <div class="field">
+            <label for="p-name">Name</label>
+            <input type="text" id="p-name" name="name" maxlength="80">
+            <p class="err" data-for="name"></p>
+        </div>
+        <div class="grid2">
+            <div class="field">
+                <label for="p-game">Game</label>
+                <select id="p-game" name="game"></select>
+                <p class="err" data-for="game"></p>
+            </div>
+            <div class="field">
+                <label for="p-type">Product type</label>
+                <select id="p-type" name="type"></select>
+                <p class="err" data-for="type"></p>
+            </div>
+            <div class="field">
+                <label for="p-set">Set name</label>
+                <input type="text" id="p-set" name="set" maxlength="60">
+                <p class="err" data-for="set"></p>
+            </div>
+            <div class="field">
+                <label for="p-rarity">Rarity (single cards)</label>
+                <select id="p-rarity" name="rarity"></select>
+                <p class="err" data-for="rarity"></p>
+            </div>
+            <div class="field">
+                <label for="p-price">Price (USD)</label>
+                <input id="p-price" name="price" type="number" step="0.01" min="0.01" max="99999.99">
+                <p class="hint">Near Mint price for single cards.</p>
+                <p class="err" data-for="price"></p>
+            </div>
+            <div class="field">
+                <label for="p-stock">Stock</label>
+                <input id="p-stock" name="stock" type="number" step="1" min="0">
+                <p class="err" data-for="stock"></p>
+            </div>
+            <div class="field">
+                <label for="p-pop">Popularity (0 to 100)</label>
+                <input id="p-pop" name="popularity" type="number" step="1" min="0" max="100">
+                <p class="hint">Higher numbers appear first under Most popular.</p>
+                <p class="err" data-for="popularity"></p>
+            </div>
+            <div class="field">
+                <label for="p-image">Art (optional)</label>
+                <input id="p-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                <p class="hint">JPG, PNG or WebP, up to 2 MB.</p>
+                <p class="err" data-for="image"></p>
+            </div>
+        </div>
+        <div class="field check">
+            <input id="p-active" name="active" type="checkbox" checked>
+            <label for="p-active">Show this product in the shop</label>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn small plain" type="button" data-close>Cancel</button>
+            <button class="btn small" type="submit">Save product</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="aDialog" class="wide" aria-labelledby="aTitle">
+    <h2 id="aTitle">Assign art from a folder</h2>
+    <p class="sub">Choose a folder of pictures. Each picture is matched to a product by its file name. Check the preview, then assign them all with one click.</p>
+    <details class="help">
+        <summary>How file names are matched</summary>
+        <ul>
+            <li>Name the picture after the product: <code>obsidian-warden.png</code> matches "Obsidian Warden". Capitals, spaces, hyphens and underscores do not matter.</li>
+            <li>Or use the product number: <code>12.png</code> is product number 12.</li>
+            <li>If two products share a name, put the picture in a folder named after its game or set, such as <code>ygo/rune-scribe.png</code>.</li>
+            <li>JPG, PNG or WebP, up to 2 MB each, and at most 300 files at a time.</li>
+        </ul>
+    </details>
+    <div class="field">
+        <label for="a-folder">Art folder</label>
+        <input id="a-folder" type="file" webkitdirectory multiple>
+    </div>
+    <div class="field check">
+        <input id="a-replace" type="checkbox">
+        <label for="a-replace">Replace art that products already have</label>
+    </div>
+    <p class="msg ok" id="a-summary" role="status" hidden></p>
+    <div class="table-wrap art-preview">
+        <table>
+            <caption class="sr">Pictures found in the folder</caption>
+            <thead>
+                <tr>
+                    <th>Picture</th>
+                    <th>File</th>
+                    <th>Product</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody id="aBody"></tbody>
+        </table>
+    </div>
+    <div class="dialog-actions">
+        <button class="btn small plain" type="button" id="aClose">Close</button>
+        <button class="btn small" type="button" id="aAssign" disabled>Assign art</button>
+    </div>
+</dialog>
+
+<dialog id="rDialog" aria-labelledby="rTitle">
+    <form id="rForm" novalidate>
+        <h2 id="rTitle">Reset password</h2>
+        <p class="sub" id="rWho"></p>
+        <p class="msg" data-msg role="alert" hidden></p>
+        <div class="field">
+            <label for="r-pass">New password</label>
+            <input id="r-pass" name="new_password" type="password" autocomplete="new-password">
+            <p class="hint">At least 8 characters. Tell the person to change it after logging in.</p>
+            <p class="err" data-for="new_password"></p>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn small plain" type="button" data-close>Cancel</button>
+            <button class="btn small" type="submit">Reset password</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/art-match.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

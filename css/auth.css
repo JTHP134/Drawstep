@@ -1,0 +1,117 @@
+/* auth.css: header account links, and the login and register pages */
+.account {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:15px;
+    white-space:nowrap;
+}
+.account a {
+    text-decoration:none;
+    color:var(--hero);
+    font-weight:600;
+}
+.account a.reg {
+    border:2px solid var(--hero);
+    border-radius:8px;
+    padding:7px 14px;
+}
+.account a:hover,.account button:hover {
+    text-decoration:underline;
+}
+.account button {
+    border:0;
+    background:none;
+    color:var(--teal);
+    font:600 15px var(--body);
+    cursor:pointer;
+    padding:0;
+}
+
+.auth-top {
+    padding:14px 24px;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+}
+.auth-card {
+    max-width:440px;
+    margin:40px auto;
+    padding:32px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+}
+.auth-card h1 {
+    font-size:30px;
+    margin-bottom:6px;
+}
+.sub {
+    margin:0 0 20px;
+    color:var(--muted);
+}
+.field {
+    margin-bottom:16px;
+}
+.field label {
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+}
+.field input {
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #9AAAB3;
+    border-radius:8px;
+    font:inherit;
+}
+.field input[aria-invalid="true"] {
+    border-color:#B22E4A;
+}
+.hint,.err {
+    margin:4px 0 0;
+    font-size:14px;
+}
+.hint {
+    color:var(--muted);
+}
+.err {
+    color:#B22E4A;
+}
+.msg {
+    margin:0 0 16px;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:15px;
+}
+.msg.error {
+    background:#FBE9ED;
+    color:#8A1F38;
+}
+.msg.ok {
+    background:#E2F4EE;
+    color:#0B5A4A;
+}
+.auth-card .btn {
+    width:100%;
+    text-align:center;
+}
+.auth-card .btn:disabled {
+    opacity:.6;
+    cursor:wait;
+}
+.switch {
+    margin:20px 0 0;
+    text-align:center;
+    color:var(--muted);
+}
+.switch a {
+    color:var(--hero);
+    font-weight:600;
+}
+@media (max-width:480px) {
+    .auth-card {
+        margin:0;
+        border-radius:0;
+        border-width:1px 0;
+    }
+}

@@ -1,0 +1,188 @@
+/* shop.css: game tiles, filter bar, product-type chips and product cards */
+.tiles {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:18px;
+}
+.tile {
+    border:1px solid var(--line);
+    border-top:6px solid var(--c);
+    background:var(--surface);
+    border-radius:8px;
+    padding:16px 12px;
+    text-align:left;
+    font:inherit;
+    cursor:pointer;
+}
+.tile:hover {
+    border-color:var(--c);
+}
+.tile strong {
+    display:block;
+    font:700 16px var(--display);
+    margin-bottom:4px;
+}
+.tile span {
+    font-size:14px;
+    color:var(--muted);
+}
+
+.bar {
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+}
+.bar p {
+    margin:0;
+    color:var(--muted);
+    flex:1;
+}
+.bar select {
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font:inherit;
+    background:#fff;
+}
+.chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+}
+.chips button {
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:20px;
+    padding:7px 16px;
+    font:500 15px var(--body);
+    cursor:pointer;
+}
+.chips button:hover {
+    border-color:var(--hero);
+}
+.chips button[aria-pressed="true"] {
+    background:var(--hero);
+    border-color:var(--hero);
+    color:#fff;
+}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:18px;
+}
+.prod {
+    display:flex;
+    flex-direction:column;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+}
+.art {
+    aspect-ratio:1/1;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:12px;
+    color:#fff;
+    background:var(--r-common);
+}
+.art b {
+    font:700 18px var(--display);
+    text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.art span {
+    font-size:13px;
+}
+.art.pack {
+    background:linear-gradient(160deg,#4FC1B5,#0B4F57);
+}
+.art.box {
+    background:linear-gradient(160deg,#3A5A66,#10222B);
+    border-bottom:6px solid var(--foil);
+}
+.art.has-img {
+    position:relative;
+    overflow:hidden;
+    padding:0;
+    background:#E3EAEE;
+}
+.art.has-img img {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+.art.uncommon {
+    background:var(--r-uncommon);
+}
+.art.rare {
+    background:var(--r-rare);
+    color:var(--ink);
+}
+.art.mythic {
+    background:var(--r-mythic);
+}
+.art.rare b {
+    text-shadow:none;
+}
+.info {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:12px 14px 14px;
+    flex:1;
+}
+.info h3 {
+    font-size:17px;
+}
+.meta {
+    margin:0;
+    font-size:14px;
+    color:var(--muted);
+}
+.info select {
+    padding:7px 8px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font:inherit;
+    background:#fff;
+}
+.buy {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:auto;
+    padding-top:6px;
+}
+.price {
+    font:700 22px var(--display);
+}
+.add {
+    border:0;
+    background:var(--hero);
+    color:#fff;
+    padding:9px 14px;
+    border-radius:6px;
+    font:600 15px var(--body);
+    cursor:pointer;
+}
+.add:hover {
+    filter:brightness(1.2);
+}
+.empty {
+    grid-column:1/-1;
+    background:var(--surface);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:36px;
+    text-align:center;
+    color:var(--muted);
+}

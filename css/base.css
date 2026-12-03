@@ -1,0 +1,86 @@
+/* base.css: design tokens, reset, typography, accessibility helpers and buttons */
+:root {
+    --ink:#10222B;
+    --hero:#0B4F57;
+    --teal:#0E7C7B;
+    --foil:#F2B134;
+    --bg:#F1F5F7;
+    --surface:#fff;
+    --line:#D3DCE2;
+    --muted:#51656F;
+    --r-common:linear-gradient(145deg,#8FA3B0,#5C7382);
+    --r-uncommon:linear-gradient(145deg,#4FC1B5,#0E7C7B);
+    --r-rare:linear-gradient(145deg,#F7CF6A,#D08A12);
+    --r-mythic:linear-gradient(145deg,#F27A54,#B22E4A);
+    --body:"Segoe UI",Helvetica,Arial,sans-serif;
+    --display:Georgia,"Times New Roman",serif;
+}
+* {
+    box-sizing:border-box;
+}
+html {
+    scroll-behavior:smooth;
+}
+body {
+    margin:0;
+    font:16px/1.5 var(--body);
+    color:var(--ink);
+    background:var(--bg);
+}
+h1,h2,h3 {
+    font-family:var(--display);
+    line-height:1.2;
+    margin:0;
+}
+a {
+    color:inherit;
+}
+:focus-visible {
+    outline:3px solid var(--foil);
+    outline-offset:2px;
+}
+.sr {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+}
+.skip {
+    position:absolute;
+    left:8px;
+    top:-60px;
+    background:var(--foil);
+    padding:8px 12px;
+    z-index:30;
+}
+.skip:focus {
+    top:8px;
+}
+
+/* Buttons (used in the hero and the cart) */
+.btn {
+    display:inline-block;
+    border:2px solid var(--foil);
+    background:var(--foil);
+    color:var(--ink);
+    padding:11px 22px;
+    border-radius:8px;
+    font:700 16px var(--body);
+    text-decoration:none;
+    cursor:pointer;
+}
+.btn.ghost {
+    background:none;
+    color:#fff;
+    border-color:#9FD0D2;
+}
+.btn.full {
+    width:100%;
+    text-align:center;
+}
+
+/* Anything marked hidden stays hidden, even when a class sets its display */
+[hidden] {
+    display:none!important;
+}

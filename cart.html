@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='5' width='16' height='23' rx='3' fill='%230E7C7B' transform='rotate(8 19 16)'/%3E%3Crect x='5' y='4' width='16' height='23' rx='3' fill='%23F2B134' transform='rotate(-8 13 15)'/%3E%3C/svg%3E">
+<title>My cart | Drawstep Cards</title>
+<meta name="description" content="Review the cards, booster packs and boxes in your Drawstep Cards cart.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<aside aria-label="Shop notice">
+    <p class="notice">Free shipping on orders over $50. Every card is checked and graded by condition before it ships.</p>
+</aside>
+<header class="top">
+    <a class="logo" href="index.html" aria-label="Drawstep Cards, home"><span class="mark" aria-hidden="true"></span>Drawstep</a>
+    <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="account" id="account" aria-live="polite"></div>
+    <a class="cart-btn" href="cart.html">Cart <span id="cartCount">0</span></a>
+</header>
+<main class="page" id="main">
+    <h1>My cart</h1>
+    <div class="panel empty-cart" id="cartEmpty" hidden>
+        <h2>Your cart is empty</h2>
+        <p>Browse our singles, booster packs and booster boxes and add the ones you like.</p>
+        <a class="btn" href="index.html#products">Browse products</a>
+    </div>
+    <div class="cart-layout" id="cartFull" hidden>
+        <div class="table-wrap cart-table">
+            <table>
+                <caption class="sr">Items in your cart</caption>
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="sr">Picture</span>
+                        </th>
+                        <th>Product</th>
+                        <th class="num">Price</th>
+                        <th>Quantity</th>
+                        <th class="num">Total</th>
+                        <th>
+                            <span class="sr">Remove</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="cartRows"></tbody>
+            </table>
+        </div>
+        <aside class="panel" aria-labelledby="sum-title">
+            <h2 id="sum-title">Order summary</h2>
+            <dl class="sum">
+                <div>
+                    <dt>Items</dt>
+                    <dd id="sumItems"></dd>
+                </div>
+                <div>
+                    <dt>Subtotal</dt>
+                    <dd id="sumSubtotal"></dd>
+                </div>
+                <div>
+                    <dt>Shipping</dt>
+                    <dd id="sumShipping"></dd>
+                </div>
+                <div class="total-row">
+                    <dt>Total</dt>
+                    <dd id="sumTotal"></dd>
+                </div>
+            </dl>
+            <p class="hint" id="shipHint"></p>
+            <button class="btn full" type="button" id="checkoutBtn">Proceed to checkout</button>
+            <p class="msg ok" id="checkoutNote" role="status" hidden></p>
+            <a class="back-link" href="index.html#products">Continue shopping</a>
+        </aside>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div>
+            <p class="footer-brand">Drawstep</p>
+            <p>Singles, booster packs and booster boxes for Yu-Gi-Oh!, Cardfight!! Vanguard, Shadowverse: Evolve and Weiss Schwarz.</p>
+        </div>
+        <div>
+            <h2>Shop</h2>
+            <ul>
+                <li>
+                    <a href="index.html#products">All products</a>
+                </li>
+                <li>
+                    <a href="index.html#games">Shop by game</a>
+                </li>
+                <li>
+                    <a href="cart.html">My cart</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Help</h2>
+            <ul>
+                <li>
+                    <a href="contact.html">Contact us</a>
+                </li>
+                <li>
+                    <a href="profile.html">My profile</a>
+                </li>
+                <li>
+                    <a href="login.html">Log in</a>
+                </li>
+                <li>
+                    <a href="register.html">Create an account</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Visit or write to us</h2>
+            <p>
+                Unit 4, 25 Card Lane
+                <br>
+                Hoan Kiem District, Hanoi, Vietnam
+            </p>
+            <p>
+                <a href="mailto:support@drawstep.example">support@drawstep.example</a>
+            </p>
+            <p>
+                Mon to Fri 9:00 to 18:00
+                <br>
+                Sat 10:00 to 16:00
+            </p>
+        </div>
+    </div>
+    <p class="footer-note">&copy; 2026 Drawstep Cards. A student project and a fictional shop. Card names, prices and contact details are sample data.</p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/cart-page.js"></script>
+<script src="js/account.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

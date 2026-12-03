@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='5' width='16' height='23' rx='3' fill='%230E7C7B' transform='rotate(8 19 16)'/%3E%3Crect x='5' y='4' width='16' height='23' rx='3' fill='%23F2B134' transform='rotate(-8 13 15)'/%3E%3C/svg%3E">
+<title>My profile | Drawstep Cards</title>
+<meta name="description" content="View and update your Drawstep Cards account details.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<aside aria-label="Shop notice">
+    <p class="notice">Free shipping on orders over $50. Every card is checked and graded by condition before it ships.</p>
+</aside>
+<header class="top">
+    <a class="logo" href="index.html" aria-label="Drawstep Cards, home"><span class="mark" aria-hidden="true"></span>Drawstep</a>
+    <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="account" id="account" aria-live="polite"></div>
+    <a class="cart-btn" href="cart.html">Cart <span id="cartCount">0</span></a>
+</header>
+<main class="page" id="main">
+    <h1>My profile</h1>
+    <p class="lead" id="profileLoading">Loading your details...</p>
+    <div class="profile-grid" id="profileBody" hidden>
+        <section class="panel" aria-labelledby="acct-title">
+            <div class="avatar" id="pf-avatar" aria-hidden="true"></div>
+            <h2 id="acct-title">Account details</h2>
+            <dl class="facts">
+                <dt>Username</dt>
+                <dd id="pf-username"></dd>
+                <dt>Email address</dt>
+                <dd id="pf-email"></dd>
+                <dt>Account type</dt>
+                <dd id="pf-role"></dd>
+                <dt>Member since</dt>
+                <dd id="pf-since"></dd>
+            </dl>
+            <p id="staffLink" hidden>
+                <a class="btn small" href="admin.html">Open the admin panel</a>
+            </p>
+            <button class="btn small plain" type="button" id="logout">Log out</button>
+        </section>
+        <div class="stack">
+            <section class="panel" aria-labelledby="em-title">
+                <h2 id="em-title">Change email address</h2>
+                <form id="emailForm" novalidate>
+                    <p class="msg" data-msg role="alert" hidden></p>
+                    <div class="field">
+                        <label for="p-email">New email address</label>
+                        <input id="p-email" name="email" type="email" autocomplete="email" maxlength="190">
+                        <p class="err" data-for="email"></p>
+                    </div>
+                    <button class="btn small" type="submit">Save email address</button>
+                </form>
+            </section>
+            <section class="panel" aria-labelledby="pw-title">
+                <h2 id="pw-title">Change password</h2>
+                <form id="passwordForm" novalidate>
+                    <p class="msg" data-msg role="alert" hidden></p>
+                    <div class="field">
+                        <label for="p-current">Current password</label>
+                        <input id="p-current" name="current" type="password" autocomplete="current-password">
+                        <p class="err" data-for="current"></p>
+                    </div>
+                    <div class="field">
+                        <label for="p-new">New password</label>
+                        <input id="p-new" name="password" type="password" autocomplete="new-password">
+                        <p class="hint">At least 8 characters.</p>
+                        <p class="err" data-for="password"></p>
+                    </div>
+                    <div class="field">
+                        <label for="p-confirm">Confirm new password</label>
+                        <input id="p-confirm" name="confirm" type="password" autocomplete="new-password">
+                        <p class="err" data-for="confirm"></p>
+                    </div>
+                    <button class="btn small" type="submit">Change password</button>
+                </form>
+            </section>
+        </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div>
+            <p class="footer-brand">Drawstep</p>
+            <p>Singles, booster packs and booster boxes for Yu-Gi-Oh!, Cardfight!! Vanguard, Shadowverse: Evolve and Weiss Schwarz.</p>
+        </div>
+        <div>
+            <h2>Shop</h2>
+            <ul>
+                <li>
+                    <a href="index.html#products">All products</a>
+                </li>
+                <li>
+                    <a href="index.html#games">Shop by game</a>
+                </li>
+                <li>
+                    <a href="cart.html">My cart</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Help</h2>
+            <ul>
+                <li>
+                    <a href="contact.html">Contact us</a>
+                </li>
+                <li>
+                    <a href="profile.html">My profile</a>
+                </li>
+                <li>
+                    <a href="login.html">Log in</a>
+                </li>
+                <li>
+                    <a href="register.html">Create an account</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Visit or write to us</h2>
+            <p>
+                Unit 4, 25 Card Lane
+                <br>
+                Hoan Kiem District, Hanoi, Vietnam
+            </p>
+            <p>
+                <a href="mailto:support@drawstep.example">support@drawstep.example</a>
+            </p>
+            <p>
+                Mon to Fri 9:00 to 18:00
+                <br>
+                Sat 10:00 to 16:00
+            </p>
+        </div>
+    </div>
+    <p class="footer-note">&copy; 2026 Drawstep Cards. A student project and a fictional shop. Card names, prices and contact details are sample data.</p>
+</footer>
+<script src="js/validate.js"></script>
+<script src="js/form.js"></script>
+<script src="js/account.js"></script>
+<script src="js/site.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

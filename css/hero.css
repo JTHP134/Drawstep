@@ -1,0 +1,89 @@
+/* hero.css: hero banner and the fan of foil cards */
+.hero {
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:24px;
+    padding:56px 24px 56px max(24px,calc((100% - 1160px)/2));
+    background:var(--hero);
+    color:#fff;
+    overflow:hidden;
+}
+.hero h1 {
+    font-size:clamp(32px,4.6vw,56px);
+    max-width:15ch;
+}
+.hero p {
+    max-width:46ch;
+    margin:18px 0 28px;
+    font-size:18px;
+    color:#D6EBEC;
+}
+.cta {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.fan {
+    position:relative;
+    height:340px;
+}
+.fc {
+    position:absolute;
+    left:50%;
+    top:20px;
+    width:190px;
+    height:270px;
+    margin-left:-95px;
+    border-radius:14px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    color:#fff;
+    border:6px solid #fff;
+    box-shadow:0 14px 30px rgba(0,0,0,.35);
+    transform-origin:50% 120%;
+    overflow:hidden;
+}
+.fc b {
+    font:700 19px var(--display);
+    text-shadow:0 1px 3px rgba(0,0,0,.4);
+}
+.fc i {
+    font-size:13px;
+    font-style:normal;
+    opacity:.9;
+}
+.fc::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+    background-size:250% 100%;
+    background-position:150% 0;
+}
+.c1 {
+    background:var(--r-mythic);
+    transform:rotate(14deg) translateX(70px);
+}
+.c2 {
+    background:var(--r-rare);
+    transform:rotate(0);
+}
+.c3 {
+    background:var(--r-uncommon);
+    transform:rotate(-14deg) translateX(-70px);
+}
+.c2 {
+    z-index:2;
+}
+.c2::after {
+    animation:sheen 1.6s .5s ease-out 1 both;
+}
+@keyframes sheen {
+    to {
+        background-position:-50% 0;
+    }
+}
