@@ -131,7 +131,7 @@ drawstep/
 
 Shop scripts load in this order (already set in `index.html`): data, utils, cart, shop, main.
 
-## Security features (useful to mention in your report)
+## Security features
 
 | Feature | Where |
 | --- | --- |
