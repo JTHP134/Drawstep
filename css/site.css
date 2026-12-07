@@ -1,9 +1,11 @@
 /* site.css: the shared menu and footer, and the Contact, Profile and My Cart pages */
+
 .site-nav {
     display:flex;
     flex-wrap:wrap;
     gap:4px;
 }
+
 .site-nav a {
     padding:8px 12px;
     border-radius:8px;

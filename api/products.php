@@ -1,5 +1,5 @@
+
 <?php
-// Public: the products the shop displays (only the ones marked visible).
 require __DIR__ . '/_boot.php';
 require_get();
 
@@ -10,7 +10,7 @@ $rows = db()
     )
     ->fetchAll();
 
-// Short keys match the shop's JavaScript (g, t, n, s, r, p, st, pop, img).
+
 $products = array_map(function ($r) {
     return [
         'id' => (int) $r['id'],
@@ -27,3 +27,12 @@ $products = array_map(function ($r) {
 }, $rows);
 
 respond(['ok' => true, 'products' => $products]);
+
+
+
+
+
+
+
+
+

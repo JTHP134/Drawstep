@@ -13,9 +13,11 @@
             currency: "USD"
         });
     }
+
     function price(p, c) {
         return Math.round(p.p * COND[c].mult * 100) / 100;
     }
+    
     function find(list, id) {
         return list.filter(function (x) {
             return x.id === id;

@@ -217,6 +217,7 @@ DS.PRODUCTS = [
         pop: 83
     }
 ];
+
 DS.COND = {
     NM: {
         label: "Near Mint",
@@ -235,6 +236,7 @@ DS.COND = {
         mult: 1
     }
 };
+
 DS.SINGLE_CONDS = ["NM", "LP", "MP"];
 DS.FREE_SHIPPING = 50;
 DS.SHIPPING_FEE = 4; // charged when the order is under the free-shipping amount
@@ -243,6 +245,7 @@ DS.KEY = "drawstep-cart-v2";
 // Replaces the fallback list with the products from the database. Always resolves, so the shop
 // still starts (with the fallback list) if the server is not running.
 // The array is changed in place so every file that already holds DS.PRODUCTS sees the new list.
+
 DS.loadProducts = function () {
     return Promise.resolve()
         .then(function () {
